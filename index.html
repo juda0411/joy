@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Love Confession 💖</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: "Poppins", sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      background: url('https://i.ibb.co/0V8F2cK/love-bg.jpg') no-repeat center center/cover;
+      text-align: center;
+      overflow: hidden;
+    }
+    .card, .accepted, .love-scene {
+      background: rgba(255, 255, 255, 0.9);
+      border-radius: 20px;
+      padding: 30px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+      max-width: 400px;
+      animation: fadeIn 1s ease-in-out;
+    }
+    h1, h2, h3 {
+      color: #e60073;
+    }
+    button {
+      border: none;
+      padding: 12px 24px;
+      border-radius: 30px;
+      cursor: pointer;
+      font-size: 16px;
+      margin: 10px;
+      transition: transform 0.2s;
+    }
+    button:hover { transform: scale(1.05); }
+    .yes-btn { background: #ff4d88; color: #fff; }
+    .maybe-btn { background: #ddd; color: #000; }
+    .next-btn { background: #e6005c; color: #fff; }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Love Scene */
+    .love-scene img {
+      max-width: 150px;
+      animation: bounce 2s infinite;
+    }
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+
+    /* Floating hearts */
+    .hearts span {
+      position: absolute;
+      bottom: -20px;
+      font-size: 24px;
+      animation: floatUp 6s linear infinite;
+      color: #ff1a75;
+    }
+    @keyframes floatUp {
+      0% { transform: translateY(0) scale(1); opacity: 0; }
+      20% { opacity: 1; }
+      100% { transform: translateY(-700px) scale(1.5); opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Step 1 -->
+  <div class="card" id="confess">
+    <h1>Will you accept my love? 💖</h1>
+    <img src="hug.jpeg" alt="Couple" />
+    <br/>
+    <button class="yes-btn" onclick="acceptLove()">Yes 💕</button>
+    <button class="maybe-btn">Maybe 😳</button>
+  </div>
+
+  <!-- Step 2 -->
+  <div class="accepted" id="accepted" style="display:none;">
+    <h2>Yay! You accepted my love 💘</h2>
+    <img src="chatgpt.png" alt="Happy Couple" />
+    <br/>
+    <button class="next-btn" onclick="showLove()">Give Hugs & Kisses 🤗💋</button>
+  </div>
+
+  <!-- Step 3 -->
+  <div class="love-scene" id="loveScene" style="display:none;">
+    <h2>Hugs & Kisses Forever 💞</h2>
+    <img src="photo.jpeg" alt="Hug" />
+    <div class="hearts" id="heartContainer"></div>
+    <h3>Sending you endless hugs & kisses 💋❤️</h3>
+  </div>
+
+  <script>
+    function acceptLove() {
+      document.getElementById("confess").style.display = "none";
+      document.getElementById("accepted").style.display = "block";
+    }
+
+    function showLove() {
+      document.getElementById("accepted").style.display = "none";
+      document.getElementById("loveScene").style.display = "block";
+
+      // Floating hearts
+      const container = document.getElementById("heartContainer");
+      for (let i = 0; i < 20; i++) {
+        let heart = document.createElement("span");
+        heart.innerHTML = "❤️";
+        heart.style.left = Math.random() * 90 + "%";
+        heart.style.fontSize = (20 + Math.random() * 20) + "px";
+        heart.style.animationDuration = (4 + Math.random() * 3) + "s";
+        container.appendChild(heart);
+      }
+    }
+  </script>
+</body>
+</html>
